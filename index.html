@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>あなたに合ったAI活用法診断</title>
+<meta name="description" content="たった2つの質問で、あなたがまずAIを使うべき場所がわかります。ひとり起業家・フリーランスの方向け。">
+<meta property="og:title" content="あなたに合ったAI活用法診断">
+<meta property="og:description" content="たった2つの質問で、まず何にAIを使えばラクになるかがわかります。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ========== Design Tokens ========== */
+:root {
+  --c-bg: #fdf6f3;
+  --c-bg-warm: #f9ede8;
+  --c-bg-white: #ffffff;
+  --c-bg-card: #fefbf9;
+  --c-text: #3a2e2a;
+  --c-text-light: #6b5b55;
+  --c-text-muted: #9a8a83;
+  --c-accent: #c75b39;
+  --c-accent-hover: #b04e30;
+  --c-accent-light: rgba(199, 91, 57, 0.12);
+  --c-gold: #c9a96e;
+  --c-gold-light: #dfc9a0;
+  --c-pink: #e8b4a2;
+  --c-pink-light: #f2d5cb;
+  --font-heading: 'Shippori Mincho', 'Yu Mincho', serif;
+  --font-body: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+  --shadow-card: 0 4px 24px rgba(58, 46, 42, 0.08);
+  --shadow-btn: 0 4px 16px rgba(199, 91, 57, 0.25);
+  --radius: 16px;
+  --transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========== Reset & Base ========== */
+*, *::before, *::after {
+  margin: 0; padding: 0; box-sizing: border-box;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: linear-gradient(160deg, var(--c-bg) 0%, var(--c-bg-warm) 100%);
+  color: var(--c-text);
+  line-height: 1.8;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* ========== App Container ========== */
+.app {
+  width: 100%;
+  max-width: 480px;
+  position: relative;
+}
+
+/* ========== Progress Bar ========== */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--c-pink-light);
+  z-index: 100;
+}
+.progress-bar__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--c-accent), var(--c-gold));
+  transition: width 0.6s ease;
+  width: 0%;
+}
+
+/* ========== Screen (Card) ========== */
+.screen {
+  background: var(--c-bg-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 40px 28px;
+  position: absolute;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(24px);
+  pointer-events: none;
+  transition: opacity var(--transition), transform var(--transition);
+}
+.screen.active {
+  position: relative;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.screen.exit {
+  opacity: 0;
+  transform: translateY(-24px);
+}
+
+/* ========== Typography ========== */
+.screen__label {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--c-accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.screen__title {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin-bottom: 8px;
+  color: var(--c-text);
+}
+.screen__subtitle {
+  font-size: 14px;
+  color: var(--c-text-light);
+  margin-bottom: 28px;
+  line-height: 1.8;
+}
+
+/* ========== Welcome Screen ========== */
+.welcome__icon {
+  width: 72px;
+  height: 72px;
+  background: linear-gradient(135deg, var(--c-accent-light), var(--c-pink-light));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  font-size: 32px;
+}
+.welcome__title {
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+.welcome__desc {
+  text-align: center;
+  font-size: 14px;
+  color: var(--c-text-light);
+  margin-bottom: 32px;
+  line-height: 1.9;
+}
+.welcome__features {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+.welcome__feature {
+  text-align: center;
+  font-size: 12px;
+  color: var(--c-text-muted);
+}
+.welcome__feature-icon {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+.welcome__feature-text {
+  font-weight: 500;
+}
+
+/* ========== Option Buttons ========== */
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 16px 20px;
+  background: var(--c-bg-card);
+  border: 1.5px solid var(--c-pink-light);
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--c-text);
+  transition: all 0.25s ease;
+  line-height: 1.6;
+}
+.option-btn:hover {
+  border-color: var(--c-accent);
+  background: var(--c-accent-light);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(199, 91, 57, 0.1);
+}
+.option-btn:active {
+  transform: translateY(0);
+}
+.option-btn.selected {
+  border-color: var(--c-accent);
+  background: var(--c-accent-light);
+}
+.option-btn__icon {
+  font-size: 24px;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-bg-white);
+  border-radius: 10px;
+}
+.option-btn__text {
+  flex: 1;
+}
+.option-btn__title {
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+.option-btn__desc {
+  font-size: 12px;
+  color: var(--c-text-muted);
+}
+
+/* ========== CTA Button ========== */
+.btn-primary {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, var(--c-accent), var(--c-accent-hover));
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: var(--shadow-btn);
+  text-align: center;
+  text-decoration: none;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(199, 91, 57, 0.35);
+}
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  color: var(--c-accent);
+  border: 1.5px solid var(--c-accent);
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-align: center;
+  text-decoration: none;
+  margin-top: 12px;
+}
+.btn-secondary:hover {
+  background: var(--c-accent-light);
+}
+
+/* ========== Result Screen ========== */
+.result__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, var(--c-accent-light), var(--c-pink-light));
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--c-accent);
+  margin-bottom: 20px;
+}
+.result__type {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--c-accent);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+.result__section {
+  margin-bottom: 24px;
+}
+.result__section-title {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--c-text);
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--c-pink-light);
+}
+.result__section p {
+  font-size: 14px;
+  color: var(--c-text-light);
+  line-height: 1.9;
+}
+
+.result__example {
+  background: var(--c-bg);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--c-text);
+  line-height: 1.8;
+  border-left: 3px solid var(--c-gold);
+}
+.result__example-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--c-gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+
+.result__action {
+  background: linear-gradient(135deg, var(--c-accent-light), rgba(201, 169, 110, 0.08));
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin-top: 10px;
+}
+.result__action-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-accent);
+  margin-bottom: 6px;
+}
+.result__action-text {
+  font-size: 14px;
+  color: var(--c-text);
+  line-height: 1.8;
+}
+
+/* ========== Divider ========== */
+.divider {
+  width: 40px;
+  height: 1px;
+  background: var(--c-gold-light);
+  margin: 28px auto;
+}
+
+/* ========== CTA Section ========== */
+.cta-section {
+  background: linear-gradient(135deg, var(--c-bg), var(--c-bg-warm));
+  border-radius: 12px;
+  padding: 24px 20px;
+  text-align: center;
+  margin-top: 8px;
+}
+.cta-section__title {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  line-height: 1.7;
+}
+.cta-section__desc {
+  font-size: 13px;
+  color: var(--c-text-light);
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+.cta-section__features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+.cta-section__feature {
+  font-size: 12px;
+  background: var(--c-bg-white);
+  padding: 4px 12px;
+  border-radius: 20px;
+  color: var(--c-text-light);
+  border: 1px solid var(--c-pink-light);
+}
+
+/* ========== Footer ========== */
+.footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 11px;
+  color: var(--c-text-muted);
+}
+.footer a {
+  color: var(--c-text-muted);
+  text-decoration: underline;
+}
+
+/* ========== Animations ========== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+.animate-in {
+  animation: fadeInUp 0.5s ease forwards;
+}
+.animate-in-delay-1 { animation-delay: 0.1s; opacity: 0; }
+.animate-in-delay-2 { animation-delay: 0.2s; opacity: 0; }
+.animate-in-delay-3 { animation-delay: 0.3s; opacity: 0; }
+.animate-in-delay-4 { animation-delay: 0.4s; opacity: 0; }
+.animate-in-delay-5 { animation-delay: 0.5s; opacity: 0; }
+
+/* ========== Loading dots ========== */
+.loading-dots {
+  display: none;
+  text-align: center;
+  padding: 30px 0;
+}
+.loading-dots.show { display: block; }
+.loading-dots span {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--c-pink);
+  border-radius: 50%;
+  margin: 0 4px;
+  animation: dotBounce 1.4s ease-in-out infinite;
+}
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dotBounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 520px) {
+  body { padding: 12px; }
+  .screen { padding: 32px 22px; }
+  .welcome__title { font-size: 21px; }
+  .result__type { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div class="progress-bar">
+  <div class="progress-bar__fill" id="progressFill"></div>
+</div>
+
+<div class="app" id="app">
+
+  <!-- ===== Screen 0: Welcome ===== -->
+  <div class="screen active" id="screen-welcome">
+    <div class="welcome__icon">
+      <span>&#x2728;</span>
+    </div>
+    <h1 class="welcome__title">あなたに合った<br>AI活用法診断</h1>
+    <p class="welcome__desc">
+      たった2つの質問に答えるだけで、<br>
+      あなたが<strong>まずAIを使うべき場所</strong>がわかります。
+    </p>
+    <div class="welcome__features">
+      <div class="welcome__feature">
+        <div class="welcome__feature-icon">&#x23F1;</div>
+        <div class="welcome__feature-text">30秒で完了</div>
+      </div>
+      <div class="welcome__feature">
+        <div class="welcome__feature-icon">&#x1F3AF;</div>
+        <div class="welcome__feature-text">的確な提案</div>
+      </div>
+      <div class="welcome__feature">
+        <div class="welcome__feature-icon">&#x1F4A1;</div>
+        <div class="welcome__feature-text">すぐ試せる</div>
+      </div>
+    </div>
+    <button class="btn-primary" onclick="goTo('screen-step1')">
+      診断をはじめる
+    </button>
+    <p style="text-align:center; margin-top:16px; font-size:12px; color:var(--c-text-muted);">
+      ひとり起業家・フリーランスの方向け
+    </p>
+  </div>
+
+  <!-- ===== Screen 1: 仕事の種類 ===== -->
+  <div class="screen" id="screen-step1">
+    <div class="screen__label">Question 1 / 2</div>
+    <h2 class="screen__title">今、どんな仕事をしていますか？</h2>
+    <p class="screen__subtitle">いちばん近いものを選んでください</p>
+    <div class="options">
+      <button class="option-btn" onclick="selectJob(this, 'coach')">
+        <div class="option-btn__icon">&#x1F4AC;</div>
+        <div class="option-btn__text">
+          <div class="option-btn__title">コーチ・カウンセラー・セラピスト</div>
+          <div class="option-btn__desc">対人支援・セッション中心</div>
+        </div>
+      </button>
+      <button class="option-btn" onclick="selectJob(this, 'creator')">
+        <div class="option-btn__icon">&#x1F3A8;</div>
+        <div class="option-btn__text">
+          <div class="option-btn__title">デザイナー・クリエイター</div>
+          <div class="option-btn__desc">制作・ものづくり中心</div>
+        </div>
+      </button>
+      <button class="option-btn" onclick="selectJob(this, 'consultant')">
+        <div class="option-btn__icon">&#x1F4CA;</div>
+        <div class="option-btn__text">
+          <div class="option-btn__title">コンサルタント・講師・士業</div>
+          <div class="option-btn__desc">専門知識の提供中心</div>
+        </div>
+      </button>
+      <button class="option-btn" onclick="selectJob(this, 'ec')">
+        <div class="option-btn__icon">&#x1F6D2;</div>
+        <div class="option-btn__text">
+          <div class="option-btn__title">ショップ・物販・サロン運営</div>
+          <div class="option-btn__desc">商品販売・店舗運営中心</div>
+        </div>
+      </button>
+      <button class="option-btn" onclick="selectJob(this, 'writer')">
+        <div class="option-btn__icon">&#x270D;&#xFE0F;</div>
+        <div class="option-btn__text">
+          <div class="option-btn__title">ライター・編集・発信業</div>
+          <div class="option-btn__desc">文章・コンテンツ制作中心</div>
+        </div>
+      </button>
+      <button class="option-btn" onclick="selectJob(this, 'other')">
+        <div class="option-btn__icon">&#x1F31F;</div>
+        <div class="option-btn__text">
+          <div class="option-btn__title">その他のひとり起業</div>
+          <div class="option-btn__desc">上記に当てはまらない</div>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== Screen 2: 困りごと ===== -->
+  <div class="screen" id="screen-step2">
+    <div class="screen__label">Question 2 / 2</div>
+    <h2 class="screen__title">いちばん困っていることは？</h2>
+    <p class="screen__subtitle">「これがラクになったら助かるのに」と思うものを選んでください</p>
+    <div class="options">
+      <button class="option-btn" onclick="selectPain(this, 'task')">
+        <div class="option-btn__icon">&#x1F4CB;</div>
+        <div class="option-btn__text">
+          <div class="option-btn__title">やることが多すぎて頭がパンク</div>
+          <div class="option-btn__desc">優先順位がつけられない・タスクが溢れる</div>
+        </div>
+      </button>
+      <button class="option-btn" onclick="selectPain(this, 'posting')">
+        <div class="option-btn__icon">&#x1F4F1;</div>
+        <div class="option-btn__text">
+          <div class="option-btn__title">SNSやブログの発信が止まっている</div>
+          <div class="option-btn__desc">ネタが浮かばない・書く時間がない</div>
+        </div>
+      </button>
+      <button class="option-btn" onclick="selectPain(this, 'writing')">
+        <div class="option-btn__icon">&#x2709;&#xFE0F;</div>
+        <div class="option-btn__text">
+          <div class="option-btn__title">メールや文章を書くのに時間がかかる</div>
+          <div class="option-btn__desc">案内文・提案書・返信が苦手</div>
+        </div>
+      </button>
+      <button class="option-btn" onclick="selectPain(this, 'organize')">
+        <div class="option-btn__icon">&#x1F4DD;</div>
+        <div class="option-btn__text">
+          <div class="option-btn__title">メモや情報が散らかって見つからない</div>
+          <div class="option-btn__desc">議事録・アイデア・顧客情報がバラバラ</div>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== Loading Screen ===== -->
+  <div class="screen" id="screen-loading">
+    <div style="text-align:center; padding: 40px 0;">
+      <p style="font-family:var(--font-heading); font-size:16px; color:var(--c-text-light); margin-bottom:24px;">
+        あなたに最適な活用法を<br>分析しています...
+      </p>
+      <div class="loading-dots show">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Result Screen ===== -->
+  <div class="screen" id="screen-result">
+    <!-- Populated by JavaScript -->
+  </div>
+
+</div>
+
+<script>
+// ========== State ==========
+let selectedJob = '';
+let selectedPain = '';
+
+// ========== Data ==========
+const jobLabels = {
+  coach: 'コーチ・カウンセラー',
+  creator: 'デザイナー・クリエイター',
+  consultant: 'コンサルタント・講師',
+  ec: 'ショップ・物販',
+  writer: 'ライター・発信業',
+  other: 'ひとり起業'
+};
+
+const results = {
+  task: {
+    type: 'タスク整理AI活用',
+    icon: '&#x1F4CB;',
+    reason: {
+      coach: 'セッション準備、事務作業、集客活動。対人支援の仕事は「見えないタスク」が多く、頭の中だけで管理していると大事なことが漏れがちです。',
+      creator: '制作案件、請求、納期管理、営業。クリエイティブに集中したいのに、事務タスクに時間を取られていませんか。',
+      consultant: '資料作成、顧客対応、案件管理、経理。専門知識を活かす時間を確保するために、まず頭の中を整理することが効果的です。',
+      ec: '仕入れ、発送、在庫管理、顧客対応、SNS更新。やることが多岐にわたるショップ運営は、まずタスクの見える化が効きます。',
+      writer: '執筆、取材、校正、請求、営業。案件が重なると何から手をつけていいかわからなくなりますよね。',
+      other: '事業が多方面に広がるほどタスクが膨れます。まず「今日やるべきこと」をAIに整理してもらうだけで、驚くほど頭がスッキリします。'
+    },
+    example: '「今日やることリスト：\n・クライアントAへ提案書送付\n・SNS投稿1本\n・経理の領収書整理\n・新規問い合わせ返信\n・ブログ下書き\n優先順位つけて、今日中にやるべきものだけ教えて」',
+    action: '今日の夜、明日やることを3つだけ書き出して、ChatGPTに「この中で最初にやるべきものと、その理由を教えて」と聞いてみてください。',
+    kit_benefit: 'タスク整理に特化したAI秘書GPTが、毎朝これを自動でやってくれます。開いて今日のタスクを投げるだけ。'
+  },
+  posting: {
+    type: '発信ネタ出しAI活用',
+    icon: '&#x1F4F1;',
+    reason: {
+      coach: 'お客様の変化や気づきなど、発信の素材はたくさんお持ちのはず。でも「どう切り取って投稿にすればいいか」が難しいんですよね。',
+      creator: '作品は作れるのに、それを言葉にして発信するのが苦手。ビジュアルは得意でも「キャプション何書こう」で手が止まるパターンです。',
+      consultant: '専門知識がありすぎて、逆に「何をどのレベルで書けばいいか」迷ってしまう。発信は一番後回しになりがちです。',
+      ec: '商品の魅力はわかっているのに、毎日の投稿ネタが続かない。同じような投稿の繰り返しになっていませんか。',
+      writer: '他人の文章は書けるのに、自分の発信になると止まる。プロあるあるです。',
+      other: '「発信しなきゃ」と思いながら後回しにしてしまう。AIでネタ出しだけ先にやっておくと、投稿のハードルがぐっと下がります。'
+    },
+    example: '「私はフリーランスのコーチです。\n最近あったこと：\n・クライアントが初めて自分で目標設定できた\n・朝活を始めて1ヶ月続いた\nこの中からSNS投稿のネタを3つ、切り口を変えて出して」',
+    action: '今日あった仕事の出来事を1つだけ思い出して、ChatGPTに「これをSNS投稿にするなら、どんな切り口がある？3つ出して」と聞いてみてください。',
+    kit_benefit: '発信ネタ出し専用のAI秘書GPTが、あなたの出来事を投稿案に変えてくれます。ネタ出しから下書きまで一気通貫。'
+  },
+  writing: {
+    type: '文章作成AI活用',
+    icon: '&#x2709;&#xFE0F;',
+    reason: {
+      coach: 'セッション後のフォローメール、案内文、ブログ。対面では言葉が出るのに、テキストになると時間がかかる方は多いです。',
+      creator: '見積書の添え文、お礼メール、サービス説明文。作品を作る時間を文章作成に奪われるのはもったいないですよね。',
+      consultant: '提案書、報告書、メール返信。質の高い文章を書こうとするほど時間がかかる。AIに叩き台を作らせるのがベストです。',
+      ec: '商品説明、お客様への返信、キャンペーン案内。同じような文章を何度も書いていませんか。',
+      writer: '意外かもしれませんが、事務連絡や提案文こそAIに任せて、本業の執筆に集中するのが正解です。',
+      other: 'メール1通に30分かかっていたら、1日があっという間に終わります。まず「伝えたいこと」をAIに投げて、たたき台を作ることから始めましょう。'
+    },
+    example: '「以下の内容でお客様へのお礼メールを書いて。\n・昨日のセッションのお礼\n・次回は来週水曜14時\n・宿題：毎朝5分の振り返りノート\nトーン：丁寧だけど堅すぎない、親しみやすい感じで」',
+    action: '次にメールを書く場面で、先に「伝えたいこと」を箇条書きにして、ChatGPTに「これでメール文を作って。丁寧な口調で」と頼んでみてください。',
+    kit_benefit: '文章作成専用のAI秘書GPTが、あなたの伝えたいことを丁寧な文章に仕上げてくれます。メール・案内文・提案書に対応。'
+  },
+  organize: {
+    type: '情報整理AI活用',
+    icon: '&#x1F4DD;',
+    reason: {
+      coach: 'セッションメモ、クライアント情報、学んだこと。「あの時のメモどこだっけ」が頻発していませんか。',
+      creator: '打ち合わせ内容、参考資料、アイデアメモ。散らかった情報の中から必要なものを探す時間がもったいないです。',
+      consultant: '議事録、リサーチ結果、顧客ごとのメモ。専門家ほど情報量が多く、整理が追いつかなくなりがちです。',
+      ec: '仕入れ先情報、顧客メモ、売上データ。あちこちに散らばった情報を一箇所にまとめるところから始めましょう。',
+      writer: '取材メモ、リサーチ結果、アイデア断片。素材は大量にあるのに「使える形」になっていないのが問題です。',
+      other: '情報が整理されていないと、同じことを何度も調べたり、大事なことを忘れたりします。まず「投げるだけで整理される」体験をしてみてください。'
+    },
+    example: '「以下は今日の打ち合わせメモ（走り書き）です。\n・新サービスの方向性→個人向けに絞る\n・価格帯 5000〜10000円\n・来月中にLP作る\n・デザインはCanvaで自作\n・田中さんが写真素材送ってくれる\nこれを「決定事項」「TODO」「保留」に分けて整理して」',
+    action: '今いちばん散らかっているメモを1つ選んで、そのままChatGPTに貼り付けて「これを箇条書きで整理して」と頼んでみてください。',
+    kit_benefit: '情報整理専用のAI秘書GPTが、散らかったメモを構造化してくれます。貼るだけで「決定事項・TODO・保留」に自動仕分け。'
+  }
+};
+
+// ========== NOTE LINK (★ここを差し替え) ==========
+const NOTE_LINK = '★noteリンク★';
+
+// ========== Navigation ==========
+function goTo(screenId) {
+  const current = document.querySelector('.screen.active');
+  const next = document.getElementById(screenId);
+
+  if (current) {
+    current.classList.add('exit');
+    current.classList.remove('active');
+    setTimeout(() => { current.classList.remove('exit'); }, 400);
+  }
+
+  setTimeout(() => {
+    next.classList.add('active');
+    updateProgress(screenId);
+  }, 200);
+}
+
+function updateProgress(screenId) {
+  const progress = {
+    'screen-welcome': 0,
+    'screen-step1': 25,
+    'screen-step2': 50,
+    'screen-loading': 75,
+    'screen-result': 100
+  };
+  document.getElementById('progressFill').style.width = (progress[screenId] || 0) + '%';
+}
+
+// ========== Step 1: Job Selection ==========
+function selectJob(btn, job) {
+  selectedJob = job;
+  document.querySelectorAll('#screen-step1 .option-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  setTimeout(() => goTo('screen-step2'), 300);
+}
+
+// ========== Step 2: Pain Selection ==========
+function selectPain(btn, pain) {
+  selectedPain = pain;
+  document.querySelectorAll('#screen-step2 .option-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+
+  // Show loading, then result
+  setTimeout(() => goTo('screen-loading'), 300);
+  setTimeout(() => showResult(), 2200);
+}
+
+// ========== Show Result ==========
+function showResult() {
+  const data = results[selectedPain];
+  const jobLabel = jobLabels[selectedJob];
+  const reason = data.reason[selectedJob] || data.reason['other'];
+
+  const resultHTML = `
+    <div class="animate-in">
+      <div class="result__badge">${data.icon} 診断結果</div>
+    </div>
+    <div class="animate-in animate-in-delay-1">
+      <p style="font-size:13px; color:var(--c-text-muted); margin-bottom:8px;">${jobLabel}のあなたにおすすめ</p>
+      <h2 class="result__type">${data.type}</h2>
+    </div>
+
+    <div class="result__section animate-in animate-in-delay-2">
+      <h3 class="result__section-title">なぜこれがおすすめ？</h3>
+      <p>${reason}</p>
+    </div>
+
+    <div class="result__section animate-in animate-in-delay-3">
+      <h3 class="result__section-title">具体的な使い方</h3>
+      <p>ChatGPTにこう入力してみてください：</p>
+      <div class="result__example">
+        <div class="result__example-label">&#x1F4AC; 入力例</div>
+        ${data.example.replace(/\n/g, '<br>')}
+      </div>
+    </div>
+
+    <div class="result__section animate-in animate-in-delay-4">
+      <div class="result__action">
+        <div class="result__action-title">&#x26A1; 今すぐ試せること</div>
+        <div class="result__action-text">${data.action}</div>
+      </div>
+    </div>
+
+    <div class="divider animate-in animate-in-delay-5"></div>
+
+    <div class="cta-section animate-in animate-in-delay-5">
+      <h3 class="cta-section__title">もっと本格的に<br>AIを仕事に取り入れたいなら</h3>
+      <p class="cta-section__desc">
+        「${data.type}」を含む4つの専用AI秘書GPTを<br>
+        まとめて使えるキットがあります。<br>
+        開いて話しかけるだけ。<br>
+        プロンプトを覚える必要はありません。
+      </p>
+      <div class="cta-section__features">
+        <span class="cta-section__feature">&#x1F4CB; タスク整理</span>
+        <span class="cta-section__feature">&#x1F4F1; 発信ネタ出し</span>
+        <span class="cta-section__feature">&#x2709;&#xFE0F; 文章作成</span>
+        <span class="cta-section__feature">&#x1F4DD; 情報整理</span>
+      </div>
+      <a href="${NOTE_LINK}" target="_blank" rel="noopener" class="btn-primary" id="ctaButton">
+        AI秘書スターターキットを見る
+      </a>
+      <p style="text-align:center; margin-top:12px; font-size:11px; color:var(--c-text-muted);">
+        ※ noteの記事ページに移動します
+      </p>
+    </div>
+
+    <button class="btn-secondary" onclick="restart()" style="margin-top:20px;">
+      もう一度診断する
+    </button>
+
+    <div class="footer">
+      <p>&copy; marina / mregista</p>
+    </div>
+  `;
+
+  document.getElementById('screen-result').innerHTML = resultHTML;
+  goTo('screen-result');
+}
+
+// ========== Restart ==========
+function restart() {
+  selectedJob = '';
+  selectedPain = '';
+  goTo('screen-welcome');
+}
+</script>
+</body>
+</html>
