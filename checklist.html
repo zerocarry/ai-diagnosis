@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI秘書スターターキット 活用チェックリスト</title>
+<meta name="description" content="AI秘書スターターキットの4つのGPTを使いこなすための、ステップバイステップのチェックリスト。これだけやればOK。">
+<meta property="og:title" content="AI秘書スターターキット 活用チェックリスト">
+<meta property="og:description" content="4つのGPTを使いこなすための活用チェックリスト。これだけやればOK。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ========== Design Tokens ========== */
+:root {
+  --c-bg: #fdf6f3;
+  --c-bg-warm: #f9ede8;
+  --c-bg-white: #ffffff;
+  --c-bg-card: #fefbf9;
+  --c-text: #3a2e2a;
+  --c-text-light: #6b5b55;
+  --c-text-muted: #9a8a83;
+  --c-accent: #c75b39;
+  --c-accent-hover: #b04e30;
+  --c-accent-light: rgba(199, 91, 57, 0.12);
+  --c-gold: #c9a96e;
+  --c-gold-light: #dfc9a0;
+  --c-pink: #e8b4a2;
+  --c-pink-light: #f2d5cb;
+  --c-green: #5a9e6f;
+  --c-green-light: rgba(90, 158, 111, 0.12);
+  --font-heading: 'Shippori Mincho', 'Yu Mincho', serif;
+  --font-body: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+  --shadow-card: 0 4px 24px rgba(58, 46, 42, 0.08);
+  --shadow-sm: 0 2px 12px rgba(58, 46, 42, 0.06);
+  --radius: 16px;
+  --radius-sm: 12px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ========== Reset & Base ========== */
+*, *::before, *::after {
+  margin: 0; padding: 0; box-sizing: border-box;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: linear-gradient(160deg, var(--c-bg) 0%, var(--c-bg-warm) 100%);
+  color: var(--c-text);
+  line-height: 1.8;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+  padding: 20px;
+}
+
+/* ========== App Container ========== */
+.app {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* ========== Header ========== */
+.header {
+  background: var(--c-bg-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 36px 28px 32px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.header__icon {
+  width: 64px;
+  height: 64px;
+  background: linear-gradient(135deg, var(--c-accent-light), var(--c-pink-light));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 28px;
+}
+.header__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: linear-gradient(135deg, var(--c-accent-light), var(--c-pink-light));
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--c-accent);
+  margin-bottom: 14px;
+  letter-spacing: 0.08em;
+}
+.header__title {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+.header__desc {
+  font-size: 13px;
+  color: var(--c-text-light);
+  line-height: 1.9;
+}
+
+/* ========== Progress Overview ========== */
+.progress-overview {
+  background: var(--c-bg-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 24px 28px;
+  margin-bottom: 16px;
+}
+.progress-overview__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.progress-overview__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-text);
+}
+.progress-overview__count {
+  font-size: 13px;
+  color: var(--c-text-muted);
+}
+.progress-overview__count strong {
+  color: var(--c-accent);
+  font-weight: 700;
+}
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: var(--c-pink-light);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.progress-bar__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--c-accent), var(--c-gold));
+  border-radius: 4px;
+  transition: width 0.6s ease;
+  width: 0%;
+}
+
+/* ========== Phase Section ========== */
+.phase {
+  background: var(--c-bg-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 16px;
+  overflow: hidden;
+  transition: var(--transition);
+}
+.phase__header {
+  padding: 22px 28px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  user-select: none;
+  transition: background 0.2s;
+}
+.phase__header:hover {
+  background: var(--c-bg);
+}
+.phase__number {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--c-accent), var(--c-accent-hover));
+  color: #fff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.phase.completed .phase__number {
+  background: linear-gradient(135deg, var(--c-green), #4a8e5f);
+}
+.phase__info {
+  flex: 1;
+}
+.phase__title {
+  font-family: var(--font-heading);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.phase__subtitle {
+  font-size: 12px;
+  color: var(--c-text-muted);
+  margin-top: 2px;
+}
+.phase__toggle {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--c-text-muted);
+  transition: transform 0.3s;
+  flex-shrink: 0;
+  font-size: 12px;
+}
+.phase.open .phase__toggle {
+  transform: rotate(180deg);
+}
+.phase__progress-mini {
+  font-size: 11px;
+  color: var(--c-text-muted);
+  font-weight: 500;
+}
+.phase.completed .phase__progress-mini {
+  color: var(--c-green);
+}
+
+.phase__body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.phase.open .phase__body {
+  max-height: 2000px;
+}
+.phase__content {
+  padding: 0 28px 24px;
+}
+
+/* ========== GPT Card ========== */
+.gpt-card {
+  background: var(--c-bg);
+  border-radius: var(--radius-sm);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.gpt-card:last-child {
+  margin-bottom: 0;
+}
+.gpt-card__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.gpt-card__icon {
+  font-size: 22px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-bg-white);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.gpt-card__name {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.gpt-card__desc {
+  font-size: 12px;
+  color: var(--c-text-light);
+  line-height: 1.8;
+  margin-bottom: 14px;
+}
+
+/* ========== Checklist Items ========== */
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(242, 213, 203, 0.5);
+}
+.check-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.check-item__checkbox {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--c-pink);
+  border-radius: 6px;
+  flex-shrink: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+  margin-top: 2px;
+  background: var(--c-bg-white);
+}
+.check-item__checkbox:hover {
+  border-color: var(--c-accent);
+  background: var(--c-accent-light);
+}
+.check-item__checkbox.checked {
+  background: var(--c-green);
+  border-color: var(--c-green);
+}
+.check-item__checkbox.checked::after {
+  content: '';
+  width: 6px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin-top: -2px;
+}
+.check-item__text {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--c-text);
+  transition: opacity 0.3s;
+}
+.check-item.done .check-item__text {
+  color: var(--c-text-muted);
+  text-decoration: line-through;
+  text-decoration-color: var(--c-pink-light);
+}
+
+/* ========== Tip Box ========== */
+.tip-box {
+  background: linear-gradient(135deg, var(--c-accent-light), rgba(201, 169, 110, 0.08));
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 14px;
+}
+.tip-box__label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--c-gold);
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+.tip-box__text {
+  font-size: 12px;
+  color: var(--c-text);
+  line-height: 1.8;
+}
+
+/* ========== Simple checklist (no GPT card) ========== */
+.simple-checklist {
+  margin-bottom: 8px;
+}
+
+/* ========== Phase complete badge ========== */
+.phase-complete {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  background: var(--c-green-light);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-green);
+  margin-top: 16px;
+}
+.phase.completed .phase-complete {
+  display: flex;
+}
+
+/* ========== Completion Screen ========== */
+.completion-screen {
+  display: none;
+  background: var(--c-bg-white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 40px 28px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+.completion-screen.show {
+  display: block;
+  animation: fadeInUp 0.5s ease;
+}
+.completion-screen__icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+.completion-screen__title {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  line-height: 1.7;
+}
+.completion-screen__desc {
+  font-size: 14px;
+  color: var(--c-text-light);
+  line-height: 1.9;
+  margin-bottom: 24px;
+}
+
+/* ========== Footer ========== */
+.footer {
+  text-align: center;
+  padding: 16px 0 8px;
+  font-size: 11px;
+  color: var(--c-text-muted);
+}
+
+/* ========== Animations ========== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes confetti {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-60px) rotate(360deg); opacity: 0; }
+}
+.celebrate {
+  animation: confetti 0.8s ease forwards;
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 520px) {
+  body { padding: 12px; }
+  .header { padding: 28px 20px 24px; }
+  .phase__header { padding: 18px 20px; }
+  .phase__content { padding: 0 20px 20px; }
+  .progress-overview { padding: 20px; }
+  .header__title { font-size: 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- ===== Header ===== -->
+  <div class="header">
+    <div class="header__icon">
+      <span>&#x2705;</span>
+    </div>
+    <div class="header__badge">&#x1F381; 購入者限定特典</div>
+    <h1 class="header__title">AI秘書スターターキット<br>活用チェックリスト</h1>
+    <p class="header__desc">
+      これだけやればOK。<br>
+      上から順番にチェックを入れていくだけで、<br>
+      4つのGPTを使いこなせるようになります。
+    </p>
+  </div>
+
+  <!-- ===== Progress Overview ===== -->
+  <div class="progress-overview">
+    <div class="progress-overview__header">
+      <span class="progress-overview__label">全体の進捗</span>
+      <span class="progress-overview__count"><strong id="checkedCount">0</strong> / <span id="totalCount">0</span></span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-bar__fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <!-- ===== Phase 1: セットアップ ===== -->
+  <div class="phase open" data-phase="setup">
+    <div class="phase__header" onclick="togglePhase(this)">
+      <div class="phase__number">1</div>
+      <div class="phase__info">
+        <div class="phase__title">セットアップ</div>
+        <div class="phase__subtitle">最初の10分で完了</div>
+      </div>
+      <div class="phase__progress-mini" data-phase-progress></div>
+      <div class="phase__toggle">&#x25BC;</div>
+    </div>
+    <div class="phase__body">
+      <div class="phase__content">
+        <div class="simple-checklist">
+          <div class="check-item" data-id="setup-1">
+            <div class="check-item__checkbox" onclick="toggleCheck(this)"></div>
+            <div class="check-item__text">ChatGPT（無料版でOK）にログインする</div>
+          </div>
+          <div class="check-item" data-id="setup-2">
+            <div class="check-item__checkbox" onclick="toggleCheck(this)"></div>
+            <div class="check-item__text">note記事の有料部分にある4つのGPTリンクを開く</div>
+          </div>
+          <div class="check-item" data-id="setup-3">
+            <div class="check-item__checkbox" onclick="toggleCheck(this)"></div>
+            <div class="check-item__text">4つのGPTをブックマーク（またはホーム画面に追加）する</div>
+          </div>
+          <div class="check-item" data-id="setup-4">
+            <div class="check-item__checkbox" onclick="toggleCheck(this)"></div>
+            <div class="check-item__text">「まず最初に使うGPT」を1つ選ぶ（迷ったらタスク整理がおすすめ）</div>
+          </div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-box__label">POINT</div>
+          <div class="tip-box__text">4つ全部を一度に使おうとしなくてOK。<br>まず1つだけ、明日の朝使ってみてください。</div>
+        </div>
+        <div class="phase-complete">&#x2705; セットアップ完了！</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Phase 2: タスク整理GPT ===== -->
+  <div class="phase" data-phase="task">
+    <div class="phase__header" onclick="togglePhase(this)">
+      <div class="phase__number">2</div>
+      <div class="phase__info">
+        <div class="phase__title">タスク整理GPTを使う</div>
+        <div class="phase__subtitle">朝5分の習慣にする</div>
+      </div>
+      <div class="phase__progress-mini" data-phase-progress></div>
+      <div class="phase__toggle">&#x25BC;</div>
+    </div>
+    <div class="phase__body">
+      <div class="phase__content">
+        <div class="gpt-card">
+          <div class="gpt-card__header">
+            <div class="gpt-card__icon">&#x1F4CB;</div>
+            <div class="gpt-card__name">頭の中をほどく<br>タスク整理GPT</div>
+          </div>
+          <div class="gpt-card__desc">散らかっている仕事を「今日やること・後回し・人に任せること」に分けてくれるGPT。</div>
+          <div class="check-item" data-id="task-1">
+            <div class="check-item__checkbox" onclick="toggleCheck(this)"></div>
+            <div class="check-item__text">GPTを開いて「おはようございます」と送ってみる</div>
+          </div>
+          <div class="check-item" data-id="task-2">
+            <div class="check-item__checkbox" onclick="toggleCheck(this)"></div>
+            <div class="check-item__text">今日やることを思いつくまま3つ以上書いて送る</div>
+          </div>
+          <div class="check-item" data-id="task-3">
+            <div class="check-item__checkbox" onclick="toggleCheck(this)"></div>
+            <div class="check-item__text">GPTが整理してくれた結果を見て、最初にやることを1つ決める</div>
+          </div>
+          <div class="check-item" data-id="task-4">
+            <div class="check-item__checkbox" onclick="toggleCheck(this)"></div>
+            <div class="check-item__text">翌朝もう一度使ってみる（2日目）</div>
+          </div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-box__label">POINT</div>
+          <div class="tip-box__text">走り書きでOK。きれいに書こうとしないのがコツです。<br>「あれもやらなきゃ、これもやらなきゃ」をそのまま投げてください。</div>
+        </div>
+        <div class="phase-complete">&#x2705; タスク整理GPT クリア！</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Phase 3: 発信ネタ出しGPT ===== -->
+  <div class="phase" data-phase="posting">
+    <div class="phase__header" onclick="togglePhase(this)">
+      <div class="phase__number">3</div>
+      <div class="phase__info">
+        <div class="phase__title">発信ネタ出しGPTを使う</div>
+        <div class="phase__subtitle">ネタ切れを解消する</div>
+      </div>
+      <div class="phase__progress-mini" data-phase-progress></div>
+      <div class="phase__toggle">&#x25BC;</div>
+    </div>
+    <div class="phase__body">
+      <div class="phase__content">
+        <div class="gpt-card">
+          <div class="gpt-card__header">
+            <div class="gpt-card__icon">&#x1F4F1;</div>
+            <div class="gpt-card__name">経験をネタに変える<br>発信GPT</div>
+          </div>
+          <div class="gpt-card__desc">あなたの経験や日常の出来事から、SNS・note・ブログの発信テーマを引き出してくれるGPT。</div>
+          <div class="check-item" data-id="posting-1">
+            <div class="check-item__checkbox" onclick="toggleCheck(this)"></div>
+            <div class="check-item__text">GPTを開いて、最近の仕事で印象に残ったことを1つ書く</div>
+          </div>
+          <div class="check-item" data-id="posting-2">
+            <div class="check-item__checkbox" onclick="toggleCheck(this)"></div>
+            <div class="check-item__text">GPTが出してくれた投稿案の中から「これならすぐ書ける」と思うものを選ぶ</div>
+          </div>
+          <div class="check-item" data-id="posting-3">
+            <div class="check-item__checkbox" onclick="toggleCheck(this)"></div>
+            <div class="check-item__text">選んだネタで実際にSNSに1本投稿する（下書きでもOK）</div>
+          </div>
+          <div class="check-item" data-id="posting-4">
+            <div class="check-item__checkbox" onclick="toggleCheck(this)"></div>
+            <div class="check-item__text">別の日にもう一度使って、ネタのストックを3つ作る</div>
+          </div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-box__label">POINT</div>
+          <div class="tip-box__text">「お客さんにこう言われた」「こういう失敗をした」など、<br>日常のちょっとした出来事が一番いいネタになります。</div>
+        </div>
+        <div class="phase-complete">&#x2705; 発信ネタ出しGPT クリア！</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Phase 4: 文章作成GPT ===== -->
+  <div class="phase" data-phase="writing">
+    <div class="phase__header" onclick="togglePhase(this)">
+      <div class="phase__number">4</div>
+      <div class="phase__info">
+        <div class="phase__title">文章作成GPTを使う</div>
+        <div class="phase__subtitle">メール・案内文を時短する</div>
+      </div>
+      <div class="phase__progress-mini" data-phase-progress></div>
+      <div class="phase__toggle">&#x25BC;</div>
+    </div>
+    <div class="phase__body">
+      <div class="phase__content">
+        <div class="gpt-card">
+          <div class="gpt-card__header">
+            <div class="gpt-card__icon">&#x2709;&#xFE0F;</div>
+            <div class="gpt-card__name">伝わる文章の<br>たたき台GPT</div>
+          </div>
+          <div class="gpt-card__desc">メール・案内文・商品説明など、仕事で必要な文章のたたき台を作ってくれるGPT。</div>
+          <div class="check-item" data-id="writing-1">
+            <div class="check-item__checkbox" onclick="toggleCheck(this)"></div>
+            <div class="check-item__text">次に書く必要があるメールや案内文を1つ思い浮かべる</div>
+          </div>
+          <div class="check-item" data-id="writing-2">
+            <div class="check-item__checkbox" onclick="toggleCheck(this)"></div>
+            <div class="check-item__text">「伝えたいこと」を箇条書きで3つ書いてGPTに送る</div>
+          </div>
+          <div class="check-item" data-id="writing-3">
+            <div class="check-item__checkbox" onclick="toggleCheck(this)"></div>
+            <div class="check-item__text">GPTが作った文章を自分の言葉に直して使う</div>
+          </div>
+          <div class="check-item" data-id="writing-4">
+            <div class="check-item__checkbox" onclick="toggleCheck(this)"></div>
+            <div class="check-item__text">別の種類の文章（例：お礼メール→商品説明→提案文）でも試す</div>
+          </div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-box__label">POINT</div>
+          <div class="tip-box__text">GPTの文章をそのまま使わなくてOK。<br>「たたき台を手直しする」のが一番自然な文章になります。</div>
+        </div>
+        <div class="phase-complete">&#x2705; 文章作成GPT クリア！</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Phase 5: 情報整理GPT ===== -->
+  <div class="phase" data-phase="organize">
+    <div class="phase__header" onclick="togglePhase(this)">
+      <div class="phase__number">5</div>
+      <div class="phase__info">
+        <div class="phase__title">情報整理GPTを使う</div>
+        <div class="phase__subtitle">散らかったメモを片づける</div>
+      </div>
+      <div class="phase__progress-mini" data-phase-progress></div>
+      <div class="phase__toggle">&#x25BC;</div>
+    </div>
+    <div class="phase__body">
+      <div class="phase__content">
+        <div class="gpt-card">
+          <div class="gpt-card__header">
+            <div class="gpt-card__icon">&#x1F4DD;</div>
+            <div class="gpt-card__name">散らかったメモを<br>整えるGPT</div>
+          </div>
+          <div class="gpt-card__desc">メモ・議事録・講座ノートを、読みやすく整理して次に使える形にしてくれるGPT。</div>
+          <div class="check-item" data-id="organize-1">
+            <div class="check-item__checkbox" onclick="toggleCheck(this)"></div>
+            <div class="check-item__text">スマホのメモやノートアプリから、散らかったメモを1つ選ぶ</div>
+          </div>
+          <div class="check-item" data-id="organize-2">
+            <div class="check-item__checkbox" onclick="toggleCheck(this)"></div>
+            <div class="check-item__text">そのままコピペしてGPTに貼り付ける（整ってなくてOK）</div>
+          </div>
+          <div class="check-item" data-id="organize-3">
+            <div class="check-item__checkbox" onclick="toggleCheck(this)"></div>
+            <div class="check-item__text">GPTが整理してくれた結果を保存する</div>
+          </div>
+          <div class="check-item" data-id="organize-4">
+            <div class="check-item__checkbox" onclick="toggleCheck(this)"></div>
+            <div class="check-item__text">打ち合わせメモや講座の走り書きでも試してみる</div>
+          </div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-box__label">POINT</div>
+          <div class="tip-box__text">「きれいにしてから送ろう」と思わないこと。<br>走り書きのまま投げるのが正解です。整理はGPTの仕事。</div>
+        </div>
+        <div class="phase-complete">&#x2705; 情報整理GPT クリア！</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Phase 6: 習慣化 ===== -->
+  <div class="phase" data-phase="routine">
+    <div class="phase__header" onclick="togglePhase(this)">
+      <div class="phase__number">6</div>
+      <div class="phase__info">
+        <div class="phase__title">毎日のルーティンにする</div>
+        <div class="phase__subtitle">「使いこなしている状態」をつくる</div>
+      </div>
+      <div class="phase__progress-mini" data-phase-progress></div>
+      <div class="phase__toggle">&#x25BC;</div>
+    </div>
+    <div class="phase__body">
+      <div class="phase__content">
+        <div class="gpt-card">
+          <div class="gpt-card__header">
+            <div class="gpt-card__icon">&#x1F504;</div>
+            <div class="gpt-card__name">おすすめ<br>デイリールーティン</div>
+          </div>
+          <div class="gpt-card__desc">この流れを1週間続けるだけで、GPTが「仕事の相棒」になります。</div>
+          <div class="check-item" data-id="routine-1">
+            <div class="check-item__checkbox" onclick="toggleCheck(this)"></div>
+            <div class="check-item__text"><strong>朝（5分）</strong>：タスク整理GPTに今日やることを投げる</div>
+          </div>
+          <div class="check-item" data-id="routine-2">
+            <div class="check-item__checkbox" onclick="toggleCheck(this)"></div>
+            <div class="check-item__text"><strong>作業中</strong>：文章作成GPTでメールや案内文のたたき台を作る</div>
+          </div>
+          <div class="check-item" data-id="routine-3">
+            <div class="check-item__checkbox" onclick="toggleCheck(this)"></div>
+            <div class="check-item__text"><strong>すきま時間</strong>：発信GPTに今日の出来事を投げてネタをストックする</div>
+          </div>
+          <div class="check-item" data-id="routine-4">
+            <div class="check-item__checkbox" onclick="toggleCheck(this)"></div>
+            <div class="check-item__text"><strong>夕方</strong>：打ち合わせメモや走り書きを情報整理GPTに投げる</div>
+          </div>
+          <div class="check-item" data-id="routine-5">
+            <div class="check-item__checkbox" onclick="toggleCheck(this)"></div>
+            <div class="check-item__text">このルーティンを3日以上続けてみた</div>
+          </div>
+        </div>
+        <div class="tip-box">
+          <div class="tip-box__label">POINT</div>
+          <div class="tip-box__text">全部やる必要はありません。<br>「朝のタスク整理だけ」でも十分効果があります。<br>1つの習慣が定着してから次を足せばOK。</div>
+        </div>
+        <div class="phase-complete">&#x2705; ルーティン定着！おめでとうございます！</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Completion Screen ===== -->
+  <div class="completion-screen" id="completionScreen">
+    <div class="completion-screen__icon">&#x1F389;</div>
+    <h2 class="completion-screen__title">全ステップ完了！</h2>
+    <p class="completion-screen__desc">
+      おめでとうございます！<br>
+      あなたはもう「AIを使いこなしている人」です。<br><br>
+      ここから先は、<br>
+      GPTに任せる作業をもっと増やして、<br>
+      あなたにしかできない仕事に集中していきましょう。
+    </p>
+    <div style="background:var(--c-bg); border-radius:10px; padding:18px; text-align:left; margin-bottom:20px;">
+      <div style="font-size:13px; font-weight:600; color:var(--c-accent); margin-bottom:8px;">次のステップ</div>
+      <div style="font-size:13px; color:var(--c-text-light); line-height:1.9;">
+        GPTへの指示をもっと上手くしたい、<br>
+        作業を自動化したい、と感じたら——<br>
+        LINEで<strong>「自動化」</strong>と送ってください。<br>
+        次のステップをご案内します。
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Reset ===== -->
+  <div style="text-align:center; padding: 8px 0;">
+    <button onclick="resetAll()" style="background:none; border:none; font-size:12px; color:var(--c-text-muted); cursor:pointer; text-decoration:underline; font-family:var(--font-body);">
+      チェックをすべてリセットする
+    </button>
+  </div>
+
+  <!-- ===== Footer ===== -->
+  <div class="footer">
+    <p>&copy; marina / mregista</p>
+  </div>
+
+</div>
+
+<script>
+// ========== State Management (localStorage) ==========
+const STORAGE_KEY = 'ai_secretary_checklist';
+
+function getState() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  } catch {
+    return {};
+  }
+}
+
+function saveState(state) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+
+// ========== Toggle Check ==========
+function toggleCheck(checkbox) {
+  const item = checkbox.closest('.check-item');
+  const id = item.dataset.id;
+  const state = getState();
+
+  if (checkbox.classList.contains('checked')) {
+    checkbox.classList.remove('checked');
+    item.classList.remove('done');
+    delete state[id];
+  } else {
+    checkbox.classList.add('checked');
+    item.classList.add('done');
+    state[id] = true;
+  }
+
+  saveState(state);
+  updateProgress();
+  checkPhaseCompletion(item.closest('.phase'));
+}
+
+// ========== Toggle Phase (Accordion) ==========
+function togglePhase(header) {
+  const phase = header.closest('.phase');
+  phase.classList.toggle('open');
+}
+
+// ========== Update Progress ==========
+function updateProgress() {
+  const total = document.querySelectorAll('.check-item').length;
+  const checked = document.querySelectorAll('.check-item__checkbox.checked').length;
+
+  document.getElementById('checkedCount').textContent = checked;
+  document.getElementById('totalCount').textContent = total;
+
+  const pct = total > 0 ? Math.round((checked / total) * 100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+
+  // Update per-phase progress
+  document.querySelectorAll('.phase').forEach(phase => {
+    const phaseTotal = phase.querySelectorAll('.check-item').length;
+    const phaseChecked = phase.querySelectorAll('.check-item__checkbox.checked').length;
+    const mini = phase.querySelector('[data-phase-progress]');
+    if (mini) {
+      mini.textContent = phaseChecked + '/' + phaseTotal;
+    }
+  });
+
+  // Check all complete
+  const completionScreen = document.getElementById('completionScreen');
+  if (checked === total && total > 0) {
+    completionScreen.classList.add('show');
+  } else {
+    completionScreen.classList.remove('show');
+  }
+}
+
+// ========== Check Phase Completion ==========
+function checkPhaseCompletion(phase) {
+  if (!phase) return;
+  const phaseTotal = phase.querySelectorAll('.check-item').length;
+  const phaseChecked = phase.querySelectorAll('.check-item__checkbox.checked').length;
+
+  if (phaseChecked === phaseTotal && phaseTotal > 0) {
+    phase.classList.add('completed');
+  } else {
+    phase.classList.remove('completed');
+  }
+}
+
+// ========== Restore State on Load ==========
+function restoreState() {
+  const state = getState();
+
+  Object.keys(state).forEach(id => {
+    const item = document.querySelector(`[data-id="${id}"]`);
+    if (item) {
+      const checkbox = item.querySelector('.check-item__checkbox');
+      checkbox.classList.add('checked');
+      item.classList.add('done');
+    }
+  });
+
+  // Check all phases
+  document.querySelectorAll('.phase').forEach(phase => {
+    checkPhaseCompletion(phase);
+  });
+
+  updateProgress();
+}
+
+// ========== Reset All ==========
+function resetAll() {
+  if (!confirm('チェックをすべてリセットしますか？')) return;
+
+  localStorage.removeItem(STORAGE_KEY);
+
+  document.querySelectorAll('.check-item__checkbox.checked').forEach(cb => {
+    cb.classList.remove('checked');
+    cb.closest('.check-item').classList.remove('done');
+  });
+
+  document.querySelectorAll('.phase.completed').forEach(p => {
+    p.classList.remove('completed');
+  });
+
+  updateProgress();
+}
+
+// ========== Init ==========
+restoreState();
+</script>
+</body>
+</html>
